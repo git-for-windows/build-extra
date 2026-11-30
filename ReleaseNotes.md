@@ -38,6 +38,8 @@ Git for Windows is distributed with other components yet, such as Bash, zlib, cu
 
 ## Changes since Git for Windows v2.56.1 (November 10th 2026)
 
+The most exciting part about this release is support for running the SHA-1 computation with hardware-acceleration. To opt in, set `core.sha1dcBackend` either to `accel` or to `rust`. To force the computation back to the safe-but-slow default, you can set it to `c`. Let us know in the [Discussion](https://github.com/git-for-windows/git/discussions/6577) about your experience with this feature!
+
 ### New Features
 
 * Comes with [Bash v5.3.20](https://cgit.git.savannah.gnu.org/cgit/bash.git/commit/?id=9c465866b7d849378369ef700cbe2965aa9691e3).
