@@ -1,5 +1,5 @@
-# Git for Windows v2.56.1 Release Notes
-Latest update: November 10th 2026
+# Git for Windows v2.56.1(2) Release Notes
+Latest update: November 30th 2026
 
 ## Introduction
 
