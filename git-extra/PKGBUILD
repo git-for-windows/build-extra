@@ -62,7 +62,7 @@ source=('git-extra.install.in'
         'git-askpass.c'
         'git-askpass.h'
         'git-askpass.rc')
-sha256sums=('50038fdef15e7fbe33d1d913ffd35059013c2f91bbbbc9718ae7a556ed4b5196'
+sha256sums=('dca4e866d6589878df57e56bc62fc1fb271178cffd26ee21f7082e0f1dff8218'
             '8ed76d1cb069ac8568f21c431f5e23caebea502d932ab4cdff71396f4f0d5b72'
             'e36a3b93b8a33b0a74619f2449ed6d56ed54e4e2938b97070bce4926f1f44054'
             '640d04d2a2da709419188a986d5e5550ad30df23c7ea9be1a389c37a6b917994'
