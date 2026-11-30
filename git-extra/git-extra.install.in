@@ -189,7 +189,8 @@ test -d "$TMPDIR" || test ! -d "$TMP" || {\
 	# Windows paths, otherwise the SDK won't be portable
 	root="$(cygpath -am / | sed 's/\/$//')" &&
 	rootw="$(echo "$root" | sed "s/\//\\\\&/g")" &&
-	for s in $(grep -l "#\!$root/" $(find @@MINGW_PREFIX@@/bin/ -size -17k -type f))
+	for s in $(grep -l "#!$root/" \
+		$(find @@MINGW_PREFIX@@/bin/ -size -17k -type f))
 	do
 		sed -i "1s/#\!$rootw/#\!/" $s || break
 	done
