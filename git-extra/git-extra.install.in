@@ -189,7 +189,8 @@ test -d "$TMPDIR" || test ! -d "$TMP" || {\
 	# Windows paths, otherwise the SDK won't be portable
 	root="$(cygpath -am / | sed 's/\/$//')" &&
 	rootw="$(echo "$root" | sed "s/\//\\\\&/g")" &&
-	for s in $(grep -l "#\!$root/" $(find @@MINGW_PREFIX@@/bin/ -size -17k -type f))
+	for s in $(grep -l "#!$root/" \
+		$(find @@MINGW_PREFIX@@/bin/ -size -17k -type f))
 	do
 		sed -i "1s/#\!$rootw/#\!/" $s || break
 	done
@@ -289,25 +290,37 @@ test -d "$TMPDIR" || test ! -d "$TMP" || {\
 	# (git-extra: help avoid bogus xargs.exe.stackdump files in packages,
 	# 2017-11-10).
 	#
-	# Limit what these checks export to their subprocesses only; keep the
+	# Limit what find and xargs export to their subprocesses only; keep the
 	# parent environment and locale unchanged.
 	# POSIX defines `name() ( ... )` as a function definition:
 	# https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html#tag_18_09_05
 	linter=/usr/share/makepkg/lint_package/build_references.sh
 	test ! -f "$linter" ||
-	grep -q '^warn_build_references() ($' "$linter" ||
-	sed -i '/^warn_build_references() {$/,/^}$/{
-		s/^warn_build_references() {$/warn_build_references() (/
-		s/^}$/)/
-		/^warn_build_references() ($/a\
-	export -n _ $(env | sed -nE \\\
-		-e "/^(PATH|LANG|LANGUAGE|LC_[^=]*)=/d" \\\
-		-e "/^(MSYSTEM|MSYS|SYSTEMROOT|WINDIR)=/d" \\\
-		-e "/^(srcdir|pkgdir)=/d" \\\
-		-e "/^(TEXTDOMAIN|TEXTDOMAINDIR)=/d" \\\
-		-e "/^(BOLD|YELLOW|ALL_OFF)=/d" \\\
-		-e "s/^([A-Za-z_][A-Za-z0-9_]*)=.*/\\1/p")
+	sed -i '/^warn_build_references() ($/,/^)/{
+		s/^warn_build_references() ($/warn_build_references() {/
+		s/^)/}/
+		/^[[:space:]]*export -n _ /,/p")$/d
 	}' "$linter"
+
+	utils=/usr/share/makepkg/utils_fixed_path.sh
+	test ! -f "$utils" ||
+	grep -q '^for wrapper in find xargs$' "$utils" ||
+	cat >> "$utils" <<\EOF
+
+for wrapper in find xargs
+do
+	eval "$wrapper"'() (
+	export -n _ $(env | sed -nE \
+		-e "/^(PATH|LANG|LANGUAGE|LC_[^=]*)=/d" \
+		-e "/^(MSYSTEM|MSYS|SYSTEMROOT|WINDIR)=/d" \
+		-e "/^(srcdir|pkgdir)=/d" \
+		-e "/^(TEXTDOMAIN|TEXTDOMAINDIR)=/d" \
+		-e "/^(BOLD|YELLOW|ALL_OFF)=/d" \
+		-e "s/^([A-Za-z_][A-Za-z0-9_]*)=.*/\1/p")
+	"/usr/bin/${FUNCNAME[0]}" "$@"
+)'
+done
+EOF
 
 	# Remove work around for an outdated i686 gnupg/gnutls build that depended on a hence-updated libunistring
 	if test i686 = "@@MSYSTEM_CARCH@@" -a -e /usr/bin/msys-unistring-2.dll &&
