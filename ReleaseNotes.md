@@ -36,6 +36,12 @@ Git is licensed under the GNU General Public License version 2.
 
 Git for Windows is distributed with other components yet, such as Bash, zlib, curl, tcl/tk, perl, MSYS2. Each of these components is governed by their respective license.
 
+## Changes since Git for Windows v2.56.1(2) (November 30th 2026)
+
+### New Features
+
+* Git for Windows’ launchers, including `cmd\git.exe` and `bin\bash.exe`, [now start faster](https://github.com/git-for-windows/MINGW-packages/pull/230).
+
 ## Changes since Git for Windows v2.56.1 (November 10th 2026)
 
 The most exciting part about this release is support for running the SHA-1 computation with hardware-acceleration. To opt in, set `core.sha1dcBackend` either to `accel` or to `rust`. To force the computation back to the safe-but-slow default, you can set it to `c`. Let us know in the [Discussion](https://github.com/git-for-windows/git/discussions/6577) about your experience with this feature!
