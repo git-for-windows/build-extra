@@ -12,6 +12,9 @@
 # covers them; such signatures are therefore removed from the copies. The
 # PE checksum is recomputed, as `peflags` does.
 #
+# Set SKIP_ENABLE_DYNAMICBASE_PE_FLAG to a non-empty value to skip all of
+# this; nothing is copied or printed then.
+#
 # PE format reference:
 # https://learn.microsoft.com/en-us/windows/win32/debug/pe-format
 #
@@ -44,7 +47,7 @@ $IMAGE_DLLCHARACTERISTICS_DYNAMIC_BASE = 0x0040
 
 $paths = [Console]::In.ReadToEnd() -split "`r?`n" |
     Where-Object { $_ -match '^usr/.*\.(exe|dll)$' }
-if (-not $paths) { exit 0 }
+if (-not $paths -or $env:SKIP_ENABLE_DYNAMICBASE_PE_FLAG) { exit 0 }
 
 # Find the MSYS2 binaries, skipping native ones such as winpty
 $msys = @{}
