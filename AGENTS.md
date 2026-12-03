@@ -89,6 +89,7 @@ the git-sdk-64/32/arm64 repos (`update-via-pacman.ps1`).
 | `make-file-list.sh`    | Generates file lists for installer artifacts (see below) |
 | `check-for-missing-dlls.sh` | Verifies DLL dependencies in installer file lists |
 | `pe-imports.ps1`       | PowerShell PE import-table parser (fallback for `objdump`) |
+| `enable-dynamicbase-pe-flag.ps1` | Sets `DYNAMIC_BASE` on copies of the MSYS2 binaries shipped in the artifacts |
 | `add-release-note.js`  | Adds entries to `ReleaseNotes.md` (Node.js)       |
 | `render-release-notes.sh` | Converts `ReleaseNotes.md` to HTML             |
 | `pacman-helper.sh`     | Helper for Pacman package operations              |
