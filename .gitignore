@@ -56,6 +56,9 @@ edit-git-bash.exe
 /portable/root/clangarm64/
 /portable/root/mingw32/
 /portable/root/ucrt64/
+/portable/root/usr/bin/
+/portable/root/usr/lib/
+/portable/root/usr/libexec/
 /portable/root/post-install.bat
 /sdk-installer/root/
 /source-zips/

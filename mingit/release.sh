@@ -97,6 +97,15 @@ LIST="$(ARCH=$ARCH MINIMAL_GIT=1 ETC_GITCONFIG="$etc_gitconfig" \
 	sh "$SCRIPT_PATH"/../make-file-list.sh "$@")" ||
 die "Could not generate file list"
 
+# Let MSYS2 programs fork inside AppContainers
+dynamicbase="$(echo "$LIST" |
+	pwsh.exe -NoProfile -ExecutionPolicy Bypass \
+		-File "$(cygpath -aw "$SCRIPT_PATH"/../enable-dynamicbase-pe-flag.ps1)" \
+		-Root "$(cygpath -aw /)" -Overlay "$(cygpath -aw "$SCRIPT_PATH"/root)")" &&
+dynamicbase="$(echo "$dynamicbase" | tr -d '\r')" &&
+LIST="$(echo "$LIST" | grep -vxF "$dynamicbase")" ||
+die "Could not enable the DYNAMIC_BASE flag"
+
 # For compatibility with core Git's branches
 original_etc_gitconfig="$etc_gitconfig"
 case "$etc_gitconfig" in
