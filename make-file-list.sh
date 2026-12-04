@@ -198,7 +198,7 @@ PERL_JSON_PKGNAME=perl-json
 required=
 for req in mingw-w64-$PACMAN_ARCH-git-credential-manager $SH_FOR_REBASE $LIBCURL_EXTRA \
 	$(test -n "$MINIMAL_GIT" || echo \
-		mingw-w64-$PACMAN_ARCH-connect unzip \
+		mingw-w64-$PACMAN_ARCH-connect \
 		mingw-w64-$PACMAN_ARCH-antiword mingw-w64-$PACMAN_ARCH-odt2txt \
 		mingw-w64-$PACMAN_ARCH-xpdf-tools ssh-pageant mingw-w64-$PACMAN_ARCH-git-lfs \
 		tig nano $PERL_JSON_PKGNAME libpcre2_8 libpcre2posix $GIT_UPDATE_EXTRA_PACKAGES)
@@ -416,7 +416,7 @@ sed 's/^\///' | sort | uniq
 
 test -z "$PACKAGE_VERSIONS_FILE" || {
 	pacman -Q filesystem $SH_FOR_REBASE rebase \
-		$(test -n "$MINIMAL_GIT" || echo util-linux unzip \
+		$(test -n "$MINIMAL_GIT" || echo util-linux \
 			mingw-w64-$PACMAN_ARCH-xpdf-tools) \
 		>>"$PACKAGE_VERSIONS_FILE" 2>"$pacman_stderr" || {
 		cat "$pacman_stderr" >&2
