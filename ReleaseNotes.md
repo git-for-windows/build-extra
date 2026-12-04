@@ -46,6 +46,7 @@ Git for Windows is distributed with other components yet, such as Bash, zlib, cu
 ### Bug Fixes
 
 * When Git for Windows marks loose objects as needed ("freshen") to prevent garbage collection from deleting them, [they are now no longer marked as writable by mistake](https://github.com/git-for-windows/git/pull/6505).
+* Any `find / <options>` call in Git Bash (which enters `/proc/`) [no longer leaks thousands of handles per second](https://github.com/git-for-windows/msys2-runtime/pull/149).
 
 ## Changes since Git for Windows v2.56.1 (November 10th 2026)
 
