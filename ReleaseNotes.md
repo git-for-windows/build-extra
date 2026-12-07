@@ -44,6 +44,7 @@ Git for Windows is distributed with other components yet, such as Bash, zlib, cu
 * When Git for Windows marks loose objects as needed ("freshen") to prevent garbage collection from deleting them, [they are now no longer marked as writable by mistake](https://github.com/git-for-windows/git/pull/6505).
 * Any `find / <options>` call in Git Bash (which enters `/proc/`) [no longer leaks thousands of handles per second](https://github.com/git-for-windows/msys2-runtime/pull/149).
 * Reading symbolic links with targets of 260 to 4095 UTF-8 bytes [could fail with `Result too large`](https://github.com/git-for-windows/git/issues/6498), which [has been fixed](https://github.com/git-for-windows/git/pull/6507).
+* An MSYS2 runtime regression that could cause SSH to exit unexpectedly with `poll: No error` [has been fixed](https://github.com/git-for-windows/msys2-runtime/commit/7ca9ca523e14f14336c7f36259fa9891c0298508).
 
 ## Changes since Git for Windows v2.56.1 (November 10th 2026)
 
