@@ -42,6 +42,7 @@ Git for Windows is distributed with other components yet, such as Bash, zlib, cu
 
 * Git for Windows’ launchers, including `cmd\git.exe` and `bin\bash.exe`, [now start faster](https://github.com/git-for-windows/MINGW-packages/pull/230).
 * Git Bash and the other MSYS2 programs that come with Git for Windows can now [run inside Windows AppContainer sandboxes](https://github.com/git-for-windows/msys2-runtime/pull/148), such as the process containers of [Microsoft's MXC](https://github.com/microsoft/mxc) ([previously, they would not even start](https://github.com/microsoft/mxc/issues/1061)).
+* Git Bash and the other MSYS2 programs [now work under system-wide Mandatory ASLR](https://github.com/git-for-windows/build-extra/pull/786) without any exclusions. The installer's corresponding workaround option [was removed](https://github.com/git-for-windows/build-extra/pull/788), and exclusions added by previous installs are now removed upon upgrade.
 
 ### Bug Fixes
 
