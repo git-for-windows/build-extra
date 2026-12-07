@@ -3319,10 +3319,12 @@ begin
         Configure experimental options
     }
 
-    if (SecurityOptionsPage<>Nil) then begin
+    if (SecurityOptionsPage<>Nil) and RdbSecurityOptions[SO_MandatoryASLR].checked then begin
         WizardForm.StatusLabel.Caption:='Configuring security'
-        if RdbSecurityOptions[SO_MandatoryASLR].checked then
-            Exec('powershell.exe', ExpandConstant('-ExecutionPolicy Bypass -File "{app}/cmd/aslr-manager.ps1" -Action Disable "usr/bin"'), ExpandConstant('{app}'), SW_HIDE, ewWaitUntilTerminated, i);
+        Exec('powershell.exe', ExpandConstant('-ExecutionPolicy Bypass -File "{app}/cmd/aslr-manager.ps1" -Action Disable "usr/bin"'), ExpandConstant('{app}'), SW_HIDE, ewWaitUntilTerminated, i);
+    end else if GetPreviousData('Add Mandatory ASLR security exceptions','')='Enabled' then begin
+        WizardForm.StatusLabel.Caption:='Removing mandatory ASLR security exceptions'
+        Exec('powershell.exe', ExpandConstant('-ExecutionPolicy Bypass -File "{app}/cmd/aslr-manager.ps1" -Action Remove "usr/bin"'), ExpandConstant('{app}'), SW_HIDE, ewWaitUntilTerminated, i);
     end;
 
     WizardForm.StatusLabel.Caption:='Configuring experimental options';
@@ -3776,7 +3778,9 @@ begin
             Data:='Enabled';
         end;
         RecordChoice(PreviousDataKey,'Add Mandatory ASLR security exceptions',Data);
-    end;
+    end else if GetPreviousData('Add Mandatory ASLR security exceptions','')='Enabled' then
+        // The exceptions were removed in CurStepChanged()
+        RecordChoice(PreviousDataKey,'Add Mandatory ASLR security exceptions','Disabled');
 
     // Experimental options.
 #ifdef WITH_EXPERIMENTAL_BUILTIN_DIFFTOOL
