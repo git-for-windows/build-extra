@@ -8,7 +8,7 @@ li a {
 }
 
 a {
-	color: #94C3FF;
+	color: #ffe680;
 	text-decoration: none;
 }
 
@@ -16,8 +16,7 @@ div.links ul {
 	list-style-type: none;
 	text-transform: uppercase;
 	margin: 0;
-	padding: 0 0 1em 3em;
-	width: 100%;
+	padding: 0 0 1em 1em;
 }
 
 div.links a {
@@ -83,11 +82,18 @@ h3 {
 }
 
 .content {
+	clear: both;
 	margin-left: auto;
 	margin-right: auto;
-	width: 65%;
-	min-width: 33em;
+	width: calc(100% - 2em);
 	max-width: 80em;
+	overflow-wrap: anywhere;
+}
+
+@media screen and (min-width:750px) {
+	.content {
+		width: 65%;
+	}
 }
 
 header {
@@ -254,7 +260,7 @@ footer li {
 }
 
 .details {
-	background-color: #2C66B8;
+	background-color: #1D3F6F;
 }
 
 .details article {
@@ -271,7 +277,11 @@ footer li {
 }
 
 .details p a {
-	color: #A3CFFF;
+	text-decoration: underline;
+}
+
+.release a:hover,
+.release a:focus-visible {
 	text-decoration: underline;
 }
 
@@ -302,6 +312,31 @@ footer li {
 	text-shadow: 0 -1px rgba(0, 0, 0, 0.35);
 }
 
+.release {
+	margin: 2em 0;
+	padding: 1.25em;
+	border: 2px solid #94C3FF;
+	border-radius: .5em;
+}
+
+/* Keep the floated arrow from adding space above the heading. */
+.release > div:first-child {
+	margin-top: -1em;
+}
+
+.details .release > h2 {
+	margin: 0 0 .5em;
+	padding: .5em .6em;
+	border: 0;
+	border-radius: .2em;
+	background: #24589F;
+	box-shadow: none;
+	font-size: 1.2em;
+	font-weight: 600;
+	text-align: left;
+	text-shadow: none;
+}
+
 .details .button {
 	border: 1px solid #464646;
 	background-color: #E0E0E0; /* Old browsers */
@@ -315,10 +350,6 @@ footer li {
 	margin-left: auto;
 	margin-right: auto;
 	text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
-}
-
-.details .content {
-	height: 39.0625em;
 }
 
 .details p {
