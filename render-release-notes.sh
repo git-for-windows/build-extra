@@ -102,28 +102,25 @@ render_release_notes () {
 			s/^(<h1)(>Known issues)/\1 id="known-issues" class="collapsible"\2/;
 			s/^(<h2)(>Licenses.*)/\1 id="licenses" class="collapsible"\2<div>/;
 			$v = $1 if (/<h1>Git for Windows (\S+)/);
-			if ((/^<h2>Changes since (Git for Windows ([^ <]*)|(Win)?Git-([^ <]*))/)) {
-				$previous_version = $2 ? $2 : "v$4";
+			$date = $1 if (m{^<p>Latest update: ([^<]+)</p>$});
+			if (m{^<h2>Changes since (Git for Windows ([^ <]*)|(Win)?Git-([^ <]*))(?: \(([^<]+)\))?</h2>$}) {
+				($since, $previous_version, $previous_date) =
+					($1, $2 ? $2 : "v$4", $5);
+				$since =~ s/^(?:Git for Windows |Git-)//;
 
 				if ($v eq $previous_version) {
 					# in-between version
 					$v = "snapshot"
 				}
 
-				s/^<h2>Changes since (?:Git(?: for Windows|-))(.*)/<h2>Changes in $v<br \/><small>since \1<\/small>/;
-
-				if (!$latest) {
-					s/>[^<]*/><a name="latest"$&<\/a>/;
-					$latest = 1;
-				}
-
-				$nr = 0 if (!$nr);
+				$title = "Changes in $v since $since";
+				$title = qq(<a name="latest">$title</a>) if !$nr;
+				$title .= "<br /><small>($date)</small>" if $date && $v ne "snapshot";
 				$nr++;
-				$id = $v;
 
-				s/^<h2>/<h2 id="$id" nr="$nr" class="collapsible"> /;
-				$v = $previous_version;
-				s{.*}{</div>$section_end<section class="release">$&<div>};
+				$_ = qq(</div>$section_end<section class="release">) .
+					qq(<h2 id="$v" nr="$nr" class="collapsible"> $title</h2><div>\n);
+				($v, $date) = ($previous_version, $previous_date);
 				$section_end = "</section>";
 			}
 			END { print "</div>$section_end\n" }'
