@@ -122,10 +122,11 @@ render_release_notes () {
 
 				s/^<h2>/<h2 id="$id" nr="$nr" class="collapsible"> /;
 				$v = $previous_version;
-				s/.*/<\/div>$&<div>/;
-			}'
+				s{.*}{</div>$section_end<section class="release">$&<div>};
+				$section_end = "</section>";
+			}
+			END { print "</div>$section_end\n" }'
 		cat <<-\EOF
-					</div>
 				</div>
 				<script>
 				(() => {
