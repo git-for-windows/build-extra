@@ -48,6 +48,7 @@ Git for Windows is distributed with other components yet, such as Bash, zlib, cu
 * An MSYS2 runtime regression that could cause SSH to exit unexpectedly with `poll: No error` [has been fixed](https://github.com/git-for-windows/msys2-runtime/commit/7ca9ca523e14f14336c7f36259fa9891c0298508).
 * `git archive` [now preserves 4GB entries](https://github.com/git-for-windows/git/pull/6593) instead of truncating them.
 * Renames that failed because the file in question is opened [are now retried gracefully](https://github.com/git-for-windows/git/pull/6617).
+* Trace2 on Windows [no longer](https://github.com/git-for-windows/git/pull/6552) performs unnecessarily redundant work at startup.
 
 ## Changes since Git for Windows v2.56.1 (November 10th 2026)
 
