@@ -39,6 +39,7 @@ Git for Windows is distributed with other components yet, such as Bash, zlib, cu
 * Git Bash and the other MSYS2 programs that come with Git for Windows can now [run inside Windows AppContainer sandboxes](https://github.com/git-for-windows/msys2-runtime/pull/148), such as the process containers of [Microsoft's MXC](https://github.com/microsoft/mxc) ([previously, they would not even start](https://github.com/microsoft/mxc/issues/1061)).
 * Git Bash and the other MSYS2 programs [now work under system-wide Mandatory ASLR](https://github.com/git-for-windows/build-extra/pull/786) without any exclusions. The installer's corresponding workaround option [was removed](https://github.com/git-for-windows/build-extra/pull/788), and exclusions added by previous installs are now removed upon upgrade.
 * Comes with [cURL v8.24.0](https://curl.se/changes.html#8_24_0).
+* Restore the unzip utility to the Git for Windows distribution, which was previously included only as a transitive dependency of other packages. Users, including those using GitHub Actions runners, [relied on unzip being present](https://github.com/actions/runner-images/issues/15504).
 
 ### Bug Fixes
 
