@@ -182,6 +182,16 @@ else
 	die "Could not generate file list"
 fi
 
+# Let MSYS2 programs fork inside AppContainers
+rm -rf root &&
+mkdir root &&
+dynamicbase="$(echo "$LIST" |
+	pwsh.exe -NoProfile -ExecutionPolicy Bypass \
+		-File "$(cygpath -aw ../enable-dynamicbase-pe-flag.ps1)" \
+		-Root "$(cygpath -aw /)" -Overlay "$(cygpath -aw root)")" &&
+dynamicbase="$(echo "$dynamicbase" | tr -d '\r')" ||
+die "Could not enable the DYNAMIC_BASE flag"
+
 cmd_git="$(echo "$LIST" | grep '^cmd/git\.exe$')"
 test -z "$cmd_git" || {
 	git_version="$("/$cmd_git" version)" &&
@@ -324,14 +334,19 @@ fi
 
 test -z "$LIST" ||
 echo "$LIST" |
+grep -vxF "$dynamicbase" |
 sed -e 's|/|\\|g' \
 	-e 's|^\([^\\]*\)$|Source: \1; DestDir: {app}; Flags: replacesameversion restartreplace; AfterInstall: DeleteFromVirtualStore|' \
 	-e 's|^\(.*\)\\\([^\\]*\)$|Source: \1\\\2; DestDir: {app}\\\1; Flags: replacesameversion restartreplace; AfterInstall: DeleteFromVirtualStore|' \
 	>> file-list.iss
 
+test -z "$dynamicbase" ||
+echo "$dynamicbase" |
+sed -e 's|/|\\|g' \
+	-e 's|^\(.*\)\\\([^\\]*\)$|Source: "{#SourcePath}\\root\\\1\\\2"; DestDir: {app}\\\1; Flags: replacesameversion restartreplace; AfterInstall: DeleteFromVirtualStore|' \
+	>> file-list.iss
+
 test -z "$include_pdbs" || {
-	rm -rf root &&
-	mkdir root &&
 	../please.sh bundle-pdbs --arch=$ARCH --unpack=root/ &&
 	find root -name \*.pdb |
 	sed -e 's|/|\\|g' \

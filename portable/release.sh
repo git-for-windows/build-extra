@@ -125,6 +125,17 @@ LIST="$(ARCH=$ARCH ETC_GITCONFIG="$etc_gitconfig" \
 	grep -v "^$etc_gitconfig$")" ||
 die "Could not generate file list"
 
+# Let MSYS2 programs fork inside AppContainers
+rm -rf "$SCRIPT_PATH"/root/usr/bin "$SCRIPT_PATH"/root/usr/lib \
+	"$SCRIPT_PATH"/root/usr/libexec &&
+dynamicbase="$(echo "$LIST" |
+	pwsh.exe -NoProfile -ExecutionPolicy Bypass \
+		-File "$(cygpath -aw "$SCRIPT_PATH"/../enable-dynamicbase-pe-flag.ps1)" \
+		-Root "$(cygpath -aw /)" -Overlay "$(cygpath -aw "$SCRIPT_PATH"/root)")" &&
+dynamicbase="$(echo "$dynamicbase" | tr -d '\r')" &&
+LIST="$(echo "$LIST" | grep -vxF "$dynamicbase")" ||
+die "Could not enable the DYNAMIC_BASE flag"
+
 mkdir -p "$SCRIPT_PATH/root/${etc_gitconfig%/*}" &&
 cp /"$etc_gitconfig" "$SCRIPT_PATH/root/$etc_gitconfig" &&
 git config -f "$SCRIPT_PATH/root/$etc_gitconfig" \

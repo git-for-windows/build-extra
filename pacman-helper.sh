@@ -350,8 +350,31 @@ quick_action () { # <action> <file>...
 			git -C "$dir" fetch --depth=1 origin x86_64 aarch64 i686 ||
 			die "$dir: could not fetch from pacman-repo"
 
-			git -C "$dir" worktree add -b $arch $arch origin/$arch ||
+			git -C "$dir" branch "$arch" "origin/$arch" ||
 			die "Could not initialize $dir/$arch"
+			for backoff in 5 10 20 -1
+			do
+				if LC_ALL=C git -C "$dir" worktree add \
+					"$arch" "$arch" \
+					2>"$dir/worktree-add.err"
+				then
+					cat "$dir/worktree-add.err" >&2
+					break
+				else
+					status=$?
+				fi
+				cat "$dir/worktree-add.err" >&2
+				test 128 = "$status" &&
+				grep -Fq 'Empty reply from server' \
+					"$dir/worktree-add.err" &&
+				test "$backoff" -gt 0 ||
+				die "Could not initialize $dir/$arch"
+
+				echo "Empty reply from server;" \
+					"retrying in $backoff seconds..." >&2
+				sleep "$backoff" ||
+				die "Could not wait to retry $dir/$arch"
+			done
 		fi
 
 		case "$label" in
