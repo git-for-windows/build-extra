@@ -329,7 +329,7 @@ footer li {
 	padding: .5em .6em;
 	border: 0;
 	border-radius: .2em;
-	background: #24589F;
+	background-color: transparent;
 	box-shadow: none;
 	font-size: 1.2em;
 	font-weight: 600;
